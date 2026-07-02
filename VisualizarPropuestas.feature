@@ -1,15 +1,31 @@
 Feature: Visualización de propuestas de los candidatos
-    Scenario: Orden cronológico
-    Given que el usuario visualiza propuestas de un candidato
-    When selecciona ordenar por fecha
-    Then el sistema muestra las propuestas en orden cronológico
+    Scenario Outline: Orden cronológico
+        Given el usuario visualiza las propuestas de un candidato
+        When el usuarion selecciona la opcion ordenar por "<fecha>"
+        Then el sistema muestra "<propuestas>" en orden cronológico
 
-    Scenario: Orden por relevancia
-    Given que el usuario está viendo propuestas
-    When selecciona ordenar por relevancia
-    Then el sistema muestra las propuestas según su prioridad en el plan de gobierno
+        Examples:
+            | fecha         | propuestas               |
+            | más recientes | Propuesta A, Propuesta B |
+            | más antiguas  | Propuesta C, Propuesta D |
 
-    Scenario: Visualización resumida
-    Given que el usuario consulta propuestas
-    When el sistema presenta la información
-    Then muestra las propuestas en formato resumido e infográfico
+    Scenario Outline: Orden por relevancia
+        Given el usuario visualiza las propuestas de un candidato
+        When el usuarion selecciona la opcion ordenar por "<relevancia>"
+        Then el sistema muestra "<propuestas>" según "<relevancia>" en el plan de gobierno del candidato
+
+        Examples:
+            | relevancia | propuestas               |
+            | alta       | Propuesta A, Propuesta B |
+            | baja       | Propuesta C, Propuesta D |
+
+    Scenario Outline: Visualización resumida
+        Given el usuario consulta las propuestas de un candidato
+        When el sistema recopila "<propuestas>" del candidatos
+        Then el sistema muestra "<resumen>" de las propuestas del candidato
+        And el sistema genera una infografia del "<resumen>" de las propuestas del candidato
+
+        Examples:
+            | propuestas               | resumen                    |
+            | Propuesta A, Propuesta B | Resumen de Propuesta A y B |
+            | Propuesta C, Propuesta D | Resumen de Propuesta C y D |

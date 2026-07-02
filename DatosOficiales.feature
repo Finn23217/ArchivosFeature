@@ -1,15 +1,31 @@
 Feature: Datos de fuentes oficiales y verídicas
-    Scenario: Uso de fuentes oficiales
-    Given que el sistema presenta información
-    When se obtiene la data
-    Then proviene de fuentes oficiales validadas
+    Scenario Outline: Uso de fuentes oficiales
+        Given el sistema presenta información de la busqueda del usuario
+        When el sistema recopila "<datos>" de la fuente "<fuente>"
+        Then los datos provienen de fuentes oficiales validadas
+        And el sistema muestra "<respuesta>" y la fuente "<fuente>"
 
-    Scenario: Reporte de fuentes
-    Given que el sistema administra fuentes
-    When el administrador lo requiere
-    Then genera un reporte de fuentes actuales
+        Examples:
+            | datos         | fuente   | respuesta                                     |
+            | Partido verde | Fuente 1 | Datos del Partido verde obtenidos de Fuente 1 |
+            | Partido A     | Fuente 2 | Datos del Partido A obtenidos de Fuente 2     |
 
-    Scenario: Persistencia de fuentes
-    Given que el sistema almacena información
-    When guarda datos
-    Then incluye enlaces de las fuentes
+    Scenario Outline: Reporte de fuentes
+        Given el sistema administra las fuentes de informacion
+        When el administrador apreta el boton de generar reporte de fuentes
+        Then genera "<reporte>" de fuentes actuales
+
+        Examples:
+            | reporte                 |
+            | Reporte de fuentes 2024 |
+            | Reporte de fuentes 2025 |
+
+    Scenario Outline: Persistencia de fuentes
+        Given el sistema almacena información
+        When el sistema guarda "<datos>" en su base de datos
+        Then el sistema almacena en la base de datos "<fuente>" de los datos
+
+        Examples:
+            | datos         | fuente   |
+            | Partido verde | Fuente 1 |
+            | Partido A     | Fuente 2 |

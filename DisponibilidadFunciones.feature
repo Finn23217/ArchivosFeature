@@ -1,15 +1,31 @@
 Feature: Disponibilidad de las funciones y datos de forma indefinida
-    Scenario: Acceso continuo
-    Given que el usuario accede a la aplicación
-    When lo hace en cualquier momento
-    Then puede utilizar sus funciones
+    Scenario Outline: Acceso continuo
+        Given el usuario desea utilizar las funciones del sistema
+        When el usuario acceda al sistema con "<cuenta>"
+        Then el sistema se encuentra "<estado>"
 
-    Scenario: Disponibilidad de base de datos
-    Given que el sistema consulta información
-    When accede a la base de datos
-    Then esta está disponible
+        Examples:
+            | cuenta  | estado     |
+            | Usuario | Disponible |
+            | Admin   | Disponible |
 
-    Scenario: Monitoreo IA
-    Given que los servicios de IA están activos
-    When ocurre un fallo
-    Then el sistema reporta incidencias a técnicos
+    Scenario Outline: Disponibilidad de base de datos
+        Given el usuario realiza una consulta
+        When el sistema accede a la base de datoos
+        Then la base de datos se encuentra "<estado>"
+
+        Examples:
+            | estado        |
+            | Disponible    |
+            | No disponible |
+
+    Scenario Outline: Monitoreo IA
+        Given los servicios de IA están activos
+        When ocurre un fallo
+        Then el sistema reporta "<incidencias>" a técnicos
+
+        Examples:
+            | incidencias |
+            | 0           |
+            | 1           |
+            | 2           |

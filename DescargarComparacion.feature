@@ -1,15 +1,27 @@
 Feature: Descargar la comparación entre los candidatos
-    Scenario: Descargar PDF
-    Given que el usuario visualiza la comparación
-    When selecciona descargar en PDF
-    Then el sistema descarga el archivo
+    Scenario Outline: Descargar PDF
+        Given el usuario visualiza la comparación
+        When el usuarios presiona el boton de descargar en PDF
+        Then el sistema descarga el "<archivo>"
 
-    Scenario: Descargar Word
-    Given que el usuario visualiza la comparación
-    When selecciona descargar en Word
-    Then el sistema descarga el archivo
+        Examples:
+            | archivo         |
+            | Comparacion.pdf |
 
-    Scenario: Validación de tamaño
-    Given que el usuario solicita descarga
-    When el archivo supera 3 MB
-    Then el sistema ajusta el archivo o muestra error
+    Scenario Outline: Descargar Word
+        Given que el usuario visualiza la comparación
+        When selecciona descargar en Word
+        Then el sistema descarga el "<archivo>"
+
+        Examples:
+            | archivo         |
+            | Comparacion.doc |
+
+    Scenario Outline: Validación de tamaño
+        Given el usuario presiona el boton de descarga
+        When el archivo supera los 3 MB
+        Then el sistema muestra un mensaje de error "<mensaje>"
+
+        Examples:
+            | mensaje                        |
+            | El archivo es demasiado grande |
