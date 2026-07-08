@@ -3,31 +3,29 @@ Feature: Documentación técnica actualizada
     Scenario Outline: Generación de reporte anual
         Given que el sistema se encuentra en operación
         When transcurre el año "<anio>"
-        Then el equipo genera un nuevo reporte técnico
+        Then el equipo genera "<reporte_tecnico>"
 
         Examples:
-            | anio |
-            | 2027 |
-            | 2028 |
+            | anio | reporte_tecnico |
+            | 2023 | Generado        |
+            | 2024 | Generado        |
 
     Scenario Outline: Actualización por cambios
         Given que el aplicativo recibe una actualización
         When se despliega la versión "<version>"
-        Then la documentación técnica es actualizada
+        Then la documentación técnica queda "<documentacion_actualizada>"
 
         Examples:
-            | version |
-            | 1.1     |
-            | 1.2     |
-            | 2.0     |
+            | version | documentacion_actualizada |
+            | 1.0     | Actualizada               |
+            | 1.1     | Actualizada               |
 
     Scenario Outline: Código comprensible
         Given que un desarrollador revisa el sistema
         When analiza el módulo "<modulo>"
-        Then el código es claro, modular y fácil de comprender
+        Then el código queda "<codigo_comprensible>"
 
         Examples:
-            | modulo              |
-            | Gestión de usuarios |
-            | Búsqueda            |
-            | Comparaciones       |
+            | modulo | codigo_comprensible |
+            | Login  | Comprensible        |
+            | Pago   | Comprensible        |

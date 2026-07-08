@@ -2,39 +2,40 @@ Feature: Registro de cuentas
 
     Scenario Outline: Registro exitoso
         Given que el usuario completa el formulario
-        When registra el correo "<correo>"
-        Then el sistema crea la cuenta
+        When registra el "<correo>"
+        Then el sistema crea la cuenta y muestra "<resultado>"
 
         Examples:
-            | correo              |
-            | usuario@test.com    |
-            | ciudadano@correo.pe |
+            | correo              | resultado     |
+            | usuario@test.com    | cuenta creada |
+            | ciudadano@correo.pe | cuenta creada |
 
     Scenario Outline: Validación de contraseña
-        Given que el usuario ingresa la contraseña "<password>"
+        Given que el usuario ingresa la "<password>"
         When esta no cumple requisitos
-        Then el sistema muestra error
+        Then el sistema muestra "<error>"
 
         Examples:
-            | password |
-            | 123456   |
-            | abc      |
-            | password |
+            | password | error                  |
+            | 123456   | contraseña muy débil   |
+            | abc      | contraseña muy débil   |
+            | password | contraseña sin números |
 
     Scenario Outline: Correo duplicado
-        Given que el correo "<correo>" ya fue registrado
+        Given que el "<correo>" ya fue registrado
         When el usuario intenta registrarse
-        Then el sistema indica error
+        Then el sistema muestra "<error_duplicado>"
 
         Examples:
-            | correo           |
-            | usuario@test.com |
+            | correo           | error_duplicado  |
+            | usuario@test.com | correo ya existe |
 
     Scenario Outline: Validación por email
-        Given que el usuario completa el registro
+        Given que el usuario completa el registro con "<correo>"
         When finaliza el proceso
-        Then el sistema envía un correo a "<correo>"
+        Then el sistema envía un correo de confirmación con "<mensaje>"
 
         Examples:
-            | correo              |
-            | ciudadano@correo.pe |
+            | correo              | mensaje                          |
+            | usuario@test.com    | "Confirma tu correo electrónico" |
+            | ciudadano@correo.pe | "Confirma tu correo electrónico" |

@@ -6,19 +6,18 @@ Feature: Datos de fuentes oficiales y verídicas
         And el sistema muestra "<respuesta>" y la fuente "<fuente>"
 
         Examples:
-            | datos         | fuente   | respuesta                                     |
-            | Partido verde | Fuente 1 | Datos del Partido verde obtenidos de Fuente 1 |
-            | Partido A     | Fuente 2 | Datos del Partido A obtenidos de Fuente 2     |
+            | datos         | fuente   | respuesta |
+            | Partido verde | Fuente 1 | Correcto  |
+            | Partido A     | Fuente 2 | Correcto  |
 
     Scenario Outline: Reporte de fuentes
         Given el sistema administra las fuentes de informacion
-        When el administrador apreta el boton de generar reporte de fuentes
+        When el administrador apreta el boton "<genera_reporte>" de las fuentes
         Then genera "<reporte>" de fuentes actuales
 
         Examples:
-            | reporte                 |
-            | Reporte de fuentes 2024 |
-            | Reporte de fuentes 2025 |
+            | genera_reporte | reporte                 |
+            | Generar        | Reporte de fuentes 2024 |
 
     Scenario Outline: Persistencia de fuentes
         Given el sistema almacena información

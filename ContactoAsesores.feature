@@ -1,39 +1,39 @@
 Feature: Contacto con asesores
 
     Scenario Outline: Asignación de técnico
-        Given que el usuario solicita soporte
+        Given que el usuario "<usuario>" solicita soporte
         When existe disponibilidad
         Then se asigna el técnico "<tecnico>"
 
         Examples:
-            | tecnico |
-            | Carlos  |
-            | Ana     |
+            | tecnico | usuario |
+            | Carlos  | Juan    |
+            | Ana     | Maria   |
 
     Scenario Outline: Notificación al técnico
-        Given que existe una solicitud
+        Given que existe la solicitud "<solicitudId>"
         When se registra el caso
         Then se envía correo al técnico "<tecnico>"
 
         Examples:
-            | tecnico |
-            | Carlos  |
-            | Ana     |
+            | tecnico | solicitudId |
+            | Carlos  | S-1001      |
+            | Ana     | S-1002      |
 
     Scenario Outline: Conexión usuario-técnico
-        Given que existe una solicitud de soporte
+        Given que existe la solicitud de soporte "<solicitudId>"
         When se procesa
         Then se envía correo a "<correo>"
 
         Examples:
-            | correo           |
-            | usuario@test.com |
+            | solicitudId | correo           |
+            | S-2001      | usuario@test.com |
 
     Scenario Outline: Contacto telefónico
-        Given que el usuario desea llamar
+        Given que el usuario "<usuario>" desea llamar
         When accede al número asignado
         Then se comunica con "<tecnico>"
 
         Examples:
-            | tecnico |
-            | Carlos  |
+            | tecnico | usuario |
+            | Carlos  | Luis    |

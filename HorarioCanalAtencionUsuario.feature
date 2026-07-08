@@ -3,28 +3,27 @@ Feature: Horario de actividad del canal de atención al usuario
     Scenario Outline: Visualizar números de contacto
         Given que el usuario accede a soporte
         When la hora actual es "<hora>"
-        Then el sistema muestra los números de contacto
+        Then el sistema muestra los "<números de contacto>"
 
         Examples:
-            | hora  |
-            | 10:00 |
-            | 11:30 |
-            | 13:45 |
+            | hora  | números de contacto |
+            | 09:00 | 123-456-7890        |
+            | 15:00 | 098-765-4321        |
 
     Scenario Outline: Visualizar horarios de atención
         Given que el usuario accede a soporte
-        When consulta la información de contacto
+        When el usuario consulta la información de contacto "<consulta>"
         Then el sistema muestra el horario "<horario>"
 
         Examples:
-            | horario     |
-            | 10:00-14:00 |
+            | consulta            | horario     |
+            | horario de atención | 10:00-14:00 |
 
     Scenario Outline: Acceso a WhatsApp
         Given que el usuario desea contactar soporte
-        When selecciona la opción de contacto
-        Then el sistema permite acceder a WhatsApp
+        When selecciona la opción de contacto "<canal>"
+        Then el sistema permite acceder a "<canal>" con "<enlace>"
 
         Examples:
-            | canal    |
-            | WhatsApp |
+            | canal    | enlace                   |
+            | WhatsApp | https://wa.me/1234567890 |

@@ -14,21 +14,21 @@ Feature: Extensibilidad del código
     Scenario Outline: Compatibilidad con pruebas
         Given que se agrega la funcionalidad "<funcionalidad>"
         When se ejecutan las pruebas existentes
-        Then todas las pruebas continúan aprobando correctamente
+        Then el resultado es "<aprobacion_pruebas>"
 
         Examples:
-            | funcionalidad |
-            | Tendencias    |
-            | Historial     |
-            | Comparaciones |
+            | funcionalidad     | aprobacion_pruebas |
+            | Favoritos         | Aprobadas          |
+            | IA Conversacional | Aprobadas          |
+            | Reportes          | Aprobadas          |
 
     Scenario Outline: Aislamiento del core
         Given que se integra el módulo "<modulo>"
         When se despliega en producción
-        Then la lógica principal del sistema no es modificada
+        Then la lógica principal del sistema esta "<estado>"
 
         Examples:
-            | modulo                |
-            | Comunidad de debate   |
-            | Chat IA               |
-            | Reportes estadísticos |
+            | modulo   | estado  |
+            | Módulo A | Aislada |
+            | Módulo B | Aislada |
+            | Módulo C | Aislada |

@@ -1,14 +1,14 @@
 Feature: Visualizar los perfiles de los candidatos y partidos políticos
     Scenario Outline: Visualizar perfiles
         Given el usuario accede a la pantalla de candidatos
-        When el usuario selecciona uno
+        When el usuario selecciona un "<candidato>"
         Then el sistema muestra "<perfil_candidato>"
 
         Examples:
-            | perfil_candidato |
-            | Juan Perez       |
-            | Maria Gonzalez   |
-            | Pedro Ramirez    |
+            | candidato      | perfil_candidato         |
+            | Juan Perez     | Perfil de Juan Perez     |
+            | Maria Gonzalez | Perfil de Maria Gonzalez |
+            | Pedro Ramirez  | Perfil de Pedro Ramirez  |
 
     Scenario Outline: Información completa
         Given el usuario ingresa al perfil de un candidato

@@ -1,20 +1,20 @@
 Feature: Arquitectura de navegación principal
 
     Scenario Outline: Menú visible
-        Given que el usuario utiliza la aplicación
-        When navega desde "<seccion>"
-        Then el sistema muestra el menú lateral
+        Given el usuario utiliza la aplicación
+        When el usuario navega desde "<seccion>"
+        Then el sistema muestra el menú lateral con "<opciones>"
 
         Examples:
-            | seccion  |
-            | Inicio   |
-            | Perfil   |
-            | Búsqueda |
+            | seccion  | opciones |
+            | Inicio   | inicio   |
+            | Perfil   | perfil   |
+            | Búsqueda | búsqueda |
 
     Scenario Outline: Navegación rápida
-        Given que el usuario accede a "<funcion>"
-        When navega utilizando el menú
-        Then llega en "<clics>" clics o menos
+        Given el usuario accede a "<funcion>"
+        When el usuario navega utilizando el menú
+        Then el sistema lleva al usuario en "<clics>" clics o menos
 
         Examples:
             | funcion     | clics |
@@ -23,12 +23,12 @@ Feature: Arquitectura de navegación principal
             | Favoritos   | 1     |
 
     Scenario Outline: Sección activa
-        Given que el usuario está en "<seccion>"
-        When cambia de pantalla
-        Then el sistema resalta la sección activa
+        Given el usuario está en "<seccion>"
+        When el usuario cambia de "<pantalla>"
+        Then el sistema resalta la "<sección>" activa
 
         Examples:
-            | seccion  |
-            | Inicio   |
-            | Noticias |
-            | Perfil   |
+            | seccion  | pantalla    | sección  |s
+            | Inicio   | Perfil      | Inicio   |
+            | Perfil   | Búsqueda    | Perfil   |
+            | Búsqueda | Comparación | Búsqueda |

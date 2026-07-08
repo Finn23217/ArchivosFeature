@@ -1,37 +1,40 @@
 Feature: Consulta de términos políticos
 
-    Scenario: Lista de términos
-        Given que el usuario accede a la sección
-        When ingresa
-        Then visualiza los términos más buscados
+    Scenario Outline: Lista de términos
+        Given que el usuario accede a "<seccion_terminos>"
+        When ingresa "<consulta_vacia>"
+        Then el sistema muestra los "<terminos>" mas buscados
+
+        Examples:
+            | seccion_terminos | consulta_vacia | terminos                              |
+            | Términos         | vacío          | Democracia, Bicameralidad, Referéndum |
 
     Scenario Outline: Buscar término
         Given que el usuario desea conocer "<termino>"
-        When realiza la búsqueda
-        Then muestra su significado
+        When realiza la "<busqueda>" de un termino
+        Then el sistema muestra "<significado>" de "<termino>"
 
         Examples:
-            | termino       |
-            | Democracia    |
-            | Bicameralidad |
-            | Referéndum    |
+            | termino      | busqueda | significado                                                                                  |
+            | Democracia   | buscar   | Sistema de gobierno en el que el poder político es ejercido por los ciudadanos.              |
+            | Constitución | buscar   | Conjunto de normas fundamentales que establecen la organización y funcionamiento del Estado. |
 
     Scenario Outline: Contenido explicativo
         Given que el sistema muestra "<termino>"
-        When presenta información
-        Then incluye un ejemplo o ilustración
+        When el sistema presenta "<informacion>" al usuario
+        Then el sistema muestra "<ejemplos>" sobre "<termino>"
 
         Examples:
-            | termino      |
-            | Democracia   |
-            | Constitución |
+            | termino      | informacion | ejemplos                                                                |
+            | Democracia   | explicación | Elecciones libres, Participación ciudadana, Derechos humanos            |
+            | Constitución | explicación | Constitución de 1993, Reformas constitucionales, Derechos fundamentales |
 
     Scenario Outline: Término no encontrado
         Given que el usuario busca "<termino>"
-        When no existe en la base
-        Then visualiza mensaje de advertencia
+        When no existe en la base de datos el término "<termino>"
+        Then visualiza "<mensaje>" indicando que el término no existe
 
         Examples:
-            | termino |
-            | XYZ123  |
-``
+            | termino     | mensaje                |
+            | Monarquía   | Término no encontrado. |
+            | Federalismo | Término no encontrado. |

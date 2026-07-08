@@ -3,29 +3,29 @@ Feature: Historial de consultas
     Scenario Outline: Guardar historial
         Given que el usuario realiza la búsqueda "<consulta>"
         When el sistema procesa la solicitud
-        Then guarda la búsqueda
+        Then guarda la búsqueda como "<resultado>"
 
         Examples:
-            | consulta       |
-            | Pedro Castillo |
-            | Educación      |
+            | consulta       | resultado         |
+            | Pedro Castillo | búsqueda guardada |
+            | Educación      | búsqueda guardada |
 
     Scenario Outline: Persistencia
-        Given que existen múltiples búsquedas
+        Given que existen "<cantidad>" búsquedas en el historial
         When el usuario vuelve a iniciar sesión
-        Then conserva "<cantidad>" registros
+        Then el sistema carga los "<registros>"
 
         Examples:
-            | cantidad |
-            | 5        |
-            | 20       |
+            | cantidad | registros |
+            | 5        | 5         |
+            | 20       | 20        |
 
     Scenario Outline: Visualizar historial
-        Given que el usuario accede a historial
+        Given que el usuario accede a historial con "<cantidad>" registros
         When consulta sus registros
-        Then visualiza "<cantidad>" búsquedas
+        Then visualiza "<búsquedas>" realizadas
 
         Examples:
-            | cantidad |
-            | 5        |
-            | 20       |
+            | cantidad | búsquedas |
+            | 5        | 5         |
+            | 20       | 20        |

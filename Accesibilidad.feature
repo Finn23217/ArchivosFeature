@@ -1,32 +1,33 @@
 Feature: Opciones de accesibilidad
 
     Scenario Outline: Tamaño de texto
-        Given que el usuario accede a configuración
+        Given el usuario accede a configuración
         When selecciona "<tamano>"
-        Then el sistema ajusta el texto
+        Then el sistema ajusta el "<texto>" ejemplo
 
         Examples:
-            | tamano  |
-            | Pequeño |
-            | Mediano |
-            | Grande  |
+            | tamano  | texto          |
+            | Pequeño | tamaño pequeño |
+            | Mediano | tamaño mediano |
+            | Grande  | tamaño grande  |
 
     Scenario Outline: Alto contraste
-        Given que el usuario activa el modo contraste
-        When navega en la aplicación
-        Then el sistema aplica "<modo>"
+        Given el usuario ingresa a configuración
+        When el usuario activa la opcion de contraste en "<modo>"
+        Then el sistema aplica "<contraste>" en la interfaz
 
         Examples:
-            | modo           |
-            | Alto contraste |
+            | modo        | contraste        |
+            | Activado    | alto contraste   |
+            | Desactivado | contraste normal |
 
     Scenario Outline: Compatibilidad con lector de pantalla
-        Given que el usuario utiliza lector de pantalla
-        When navega en "<funcion>"
-        Then el sistema es compatible
+        Given el usuario utiliza lector de pantalla
+        When el usuario navega en "<funcion>"
+        Then el sistema muestra "<informacion>" de la "<funcion>"
 
         Examples:
-            | funcion  |
-            | Inicio   |
-            | Búsqueda |
-            | Perfil   |
+            | funcion           | informacion                    |
+            | Menú principal    | opciones del menú principal    |
+            | Configuración     | ajustes de configuración       |
+            | Perfil de usuario | detalles del perfil de usuario |

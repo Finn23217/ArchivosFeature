@@ -2,7 +2,7 @@ Feature: Filtrado avanzado de candidatos
 
     Scenario Outline: Aplicar filtros
         Given que el usuario busca candidatos
-        When selecciona el filtro "<filtro>"
+        When selecciona el "<filtro>"
         Then el sistema actualiza los "<resultados>" en tiempo real
 
         Examples:
@@ -12,8 +12,8 @@ Feature: Filtrado avanzado de candidatos
             | Edad: 30-40            | 8          |
 
     Scenario Outline: Sin resultados
-        Given que no existen coincidencias
-        When aplica el filtro "<filtro>"
+        Given que no existen coincidencias en el sistema
+        When aplica el "<filtro>"
         Then el sistema muestra "<mensaje>" sin resultados
 
         Examples:
